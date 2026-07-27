@@ -37,7 +37,7 @@ def retrieve_listings() -> list:
     scraper = cloudscraper.create_scraper()
     try:
         # 1. Fetch homepage HTML to get build ID
-        homepage_response = scraper.get('https://www.anibis.ch/fr/', timeout=10)
+        homepage_response = scraper.get('https://www.tutti.ch/fr/', timeout=10)
         homepage_response.raise_for_status()
         build_id = get_build_id(homepage_response.text)
 
@@ -46,7 +46,7 @@ def retrieve_listings() -> list:
             return []
 
         # 2. Fetch the JSON data endpoint
-        json_url = f'https://www.anibis.ch/_next/data/{build_id}/fr/q.json?lang=fr'
+        json_url = f'https://www.tutti.ch/_next/data/{build_id}/fr/q.json?lang=fr'
         json_response = scraper.get(json_url, timeout=10)
         json_response.raise_for_status()
         data = json_response.json()
